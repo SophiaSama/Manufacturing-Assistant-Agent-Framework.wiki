@@ -13,7 +13,7 @@ When testing negative controls (such as changing torque from 105 Nm ± 5% to 165
 The LLM Judge (Gemini 2.5 Flash-Lite) often exhibited "courtesy bias" — giving high marks (3 or 4) because the sentence structure, tone, and SOP citation sounded plausible.
 Jev (System One) evaluated the exact numeric and semantic assertions against the golden rubric, penalizing the corrupted number down to Score <= 1 with high confidence.
 
-# Test Results
+# RAG Eval Test Results
 
 **Total Questions:** 85 (from `eval-questions/questions.json`)
 
@@ -57,6 +57,8 @@ Jev (System One) evaluated the exact numeric and semantic assertions against the
 | R13 | retrieval | TCP deviation > 0.5 mm... | 5 | 4 | 0.33 |
 | R14 | retrieval | 4,000 welds... | 5 | 4 | 0.73 |
 | R15 | retrieval | 5–150 Nm, ±1.5% of reading... | 5 | 4 | 0.56 |
+
+# Conflict Detection Evaluation
 
 ## 4. Cross-Document Contradiction Detection Evaluation
 
