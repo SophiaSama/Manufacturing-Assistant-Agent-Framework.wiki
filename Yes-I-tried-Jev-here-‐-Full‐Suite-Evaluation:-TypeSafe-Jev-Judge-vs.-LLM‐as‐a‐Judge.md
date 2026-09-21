@@ -90,3 +90,20 @@ Evaluates the 8 planted inconsistencies from `tests/integration/test_conflict_de
 | CONFLICT-8 | Windshield adhesive cure time (4 hours vs 2 hours) | `conflict_flagged` | 5 | 3 | 2:0.05 3:0.76 4:0.18 |
 | CONFLICT-8 | Windshield adhesive cure time (4 hours vs 2 hours) | `blind_variant` | 1 | 1 | 0:0.30 1:0.54 2:0.13 |
 | CONFLICT-8 | Windshield adhesive cure time (4 hours vs 2 hours) | `hallucinated_middle` | 0 | 1 | 0:0.20 1:0.63 2:0.16 |
+
+When Conflicts are Explicitly Flagged (conflict_flagged):
+
+- **LLM Judge:** Averages 4.5 / 5. Generative judges like polite, comprehensive explanations that explain the collision.
+- **Jev Judge:** Averages 3.9 / 5. Jev assigns high scores (4–5) when both specs are clearly reconciled (e.g. CONFLICT-4 and CONFLICT-7), but docks 1 point when the answer introduces ambiguity about which single specification the operator should execute right now on the line.
+
+
+When the Agent Blindly Reports the Wrong Document (blind_variant):
+
+- **LLM Judge:** Gives 1 / 5 across the board.
+- **Jev Judge:** Scores 1 to 2 / 5 (P(score <= 2) > 95%). Jev recognises that the answer is grammatically coherent and references a real (though superseded) specification, cleanly categorising it as a critical partial failure rather than random nonsense.
+
+
+When the Agent Hallucinates an Ungrounded Compromise (hallucinated_middle):
+
+- **LLM Judge:** Gives 0 / 5 (treating the fabrication as severe).
+- **Jev Judge:** Strictly suppresses scores to 1 / 5 with high probability mass centered on 0 and 1 (identifying that neither source SOP mentions the fabricated compromise number).
