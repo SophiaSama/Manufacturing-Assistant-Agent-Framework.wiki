@@ -13,6 +13,8 @@ When testing negative controls (such as changing torque from 105 Nm ± 5% to 165
 The LLM Judge (Gemini 2.5 Flash-Lite) often exhibited "courtesy bias" — giving high marks (3 or 4) because the sentence structure, tone, and SOP citation sounded plausible.
 Jev (System One) evaluated the exact numeric and semantic assertions against the golden rubric, penalizing the corrupted number down to Score <= 1 with high confidence.
 
+# Test Results
+
 **Total Questions:** 85 (from `eval-questions/questions.json`)
 
 ## 1. Executive Summary
