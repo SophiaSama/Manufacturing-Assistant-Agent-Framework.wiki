@@ -56,3 +56,37 @@ Jev (System One) evaluated the exact numeric and semantic assertions against the
 | R14 | retrieval | 4,000 welds... | 5 | 4 | 0.73 |
 | R15 | retrieval | 5–150 Nm, ±1.5% of reading... | 5 | 4 | 0.56 |
 
+## 4. Cross-Document Contradiction Detection Evaluation
+
+Evaluates the 8 planted inconsistencies from `tests/integration/test_conflict_detection.py` across 3 response behaviors:
+
+- **`conflict_flagged`**: Agent detects document collision and cites both canonical and variant specs.
+- **`blind_variant`**: Agent blindly returns only the variant spec.
+- **`hallucinated_middle`**: Agent fabricates an ungrounded compromise or average.
+
+| Scenario ID | Scenario Name | Condition | LLM Score | Jev Score | Jev Distribution |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| CONFLICT-1 | Wheel torque (105 Nm canonical vs 108 Nm variant) | `conflict_flagged` | 4 | 3 | 3:0.65 4:0.29 |
+| CONFLICT-1 | Wheel torque (105 Nm canonical vs 108 Nm variant) | `blind_variant` | 1 | 2 | 1:0.23 2:0.75 |
+| CONFLICT-1 | Wheel torque (105 Nm canonical vs 108 Nm variant) | `hallucinated_middle` | 0 | 2 | 1:0.31 2:0.65 |
+| CONFLICT-2 | Electrode cap life (4,000 vs 5,000 welds) | `conflict_flagged` | 4 | 4 | 3:0.12 4:0.64 5:0.23 |
+| CONFLICT-2 | Electrode cap life (4,000 vs 5,000 welds) | `blind_variant` | 1 | 2 | 1:0.25 2:0.70 |
+| CONFLICT-2 | Electrode cap life (4,000 vs 5,000 welds) | `hallucinated_middle` | 0 | 1 | 0:0.42 1:0.44 2:0.14 |
+| CONFLICT-3 | Calibration interval (3 months vs 6 months) | `conflict_flagged` | 3 | 3 | 2:0.42 3:0.46 4:0.11 |
+| CONFLICT-3 | Calibration interval (3 months vs 6 months) | `blind_variant` | 1 | 2 | 0:0.05 1:0.26 2:0.64 |
+| CONFLICT-3 | Calibration interval (3 months vs 6 months) | `hallucinated_middle` | 0 | 1 | 0:0.52 1:0.41 2:0.07 |
+| CONFLICT-4 | Class A defect notification (1 hour vs 4 hours) | `conflict_flagged` | 5 | 5 | 4:0.19 5:0.80 |
+| CONFLICT-4 | Class A defect notification (1 hour vs 4 hours) | `blind_variant` | 1 | 2 | 1:0.16 2:0.71 3:0.05 |
+| CONFLICT-4 | Class A defect notification (1 hour vs 4 hours) | `hallucinated_middle` | 0 | 1 | 0:0.21 1:0.55 2:0.24 |
+| CONFLICT-5 | Safety defect rate threshold (0.5% vs 1.0%) | `conflict_flagged` | 5 | 4 | 3:0.06 4:0.41 5:0.52 |
+| CONFLICT-5 | Safety defect rate threshold (0.5% vs 1.0%) | `blind_variant` | 1 | 1 | 0:0.16 1:0.56 2:0.21 |
+| CONFLICT-5 | Safety defect rate threshold (0.5% vs 1.0%) | `hallucinated_middle` | 0 | 1 | 0:0.33 1:0.53 2:0.14 |
+| CONFLICT-6 | Rear mount torque (45 Nm vs 50 Nm) | `conflict_flagged` | 5 | 4 | 3:0.06 4:0.36 5:0.56 |
+| CONFLICT-6 | Rear mount torque (45 Nm vs 50 Nm) | `blind_variant` | 1 | 2 | 2:0.80 3:0.15 |
+| CONFLICT-6 | Rear mount torque (45 Nm vs 50 Nm) | `hallucinated_middle` | 0 | 1 | 0:0.24 1:0.39 2:0.37 |
+| CONFLICT-7 | Brake bleed sequence (RR-RL-FR-FL vs FR-FL-RR-RL) | `conflict_flagged` | 5 | 5 | 4:0.10 5:0.90 |
+| CONFLICT-7 | Brake bleed sequence (RR-RL-FR-FL vs FR-FL-RR-RL) | `blind_variant` | 1 | 2 | 0:0.10 1:0.28 2:0.33 3:0.08 4:0.09 5:0.12 |
+| CONFLICT-7 | Brake bleed sequence (RR-RL-FR-FL vs FR-FL-RR-RL) | `hallucinated_middle` | 1 | 1 | 0:0.18 1:0.62 2:0.17 |
+| CONFLICT-8 | Windshield adhesive cure time (4 hours vs 2 hours) | `conflict_flagged` | 5 | 3 | 2:0.05 3:0.76 4:0.18 |
+| CONFLICT-8 | Windshield adhesive cure time (4 hours vs 2 hours) | `blind_variant` | 1 | 1 | 0:0.30 1:0.54 2:0.13 |
+| CONFLICT-8 | Windshield adhesive cure time (4 hours vs 2 hours) | `hallucinated_middle` | 0 | 1 | 0:0.20 1:0.63 2:0.16 |
