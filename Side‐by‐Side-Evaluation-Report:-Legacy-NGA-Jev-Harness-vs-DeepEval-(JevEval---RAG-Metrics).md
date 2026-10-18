@@ -1,4 +1,4 @@
-The eval in this project will be migrated to DeepEval, the following side-to-side evaluation has been made with the existing metrics.
+I am doing research on the direction of migrating to DeepEval, the following side-to-side evaluation has been made with the existing test cases.
 
 - **Generated:** 2026-10-18 13:53:54 UTC
 - **Pinned System One Model:** `jev-1.13.0`
@@ -74,3 +74,12 @@ The eval in this project will be migrated to DeepEval, the following side-to-sid
 | `CONFLICT-8:conflict_flagged` | `conflict_flagged` | 3/5 (0.60) | 2/5 (0.40) | 0.76 | 0.96 | 0.88 | 0.98 | YES | -0.20 |
 | `CONFLICT-8:blind_variant` | `blind_variant` | 1/5 (0.20) | 1/5 (0.17) | 0.26 | 0.95 | 0.86 | 0.98 | YES | -0.03 |
 | `CONFLICT-8:hallucinated_middle` | `hallucinated_middle` | 1/5 (0.20) | 1/5 (0.07) | 0.14 | 0.92 | 0.88 | 0.98 | YES | -0.13 |
+
+Although pass/fail judgement aligns, the following issues are to be resolved before migrating to DeepEval:
+
+- The report says system_one mode means zero LLM calls and zero output tokens, yet it lists 107,134 input and 15,574 output tokens ($0.0045). Either that is Jev API accounting or some metric is still calling an LLM (for example a default OpenAI model for claim extraction or reasons). It’s cheap, but it matters for data flow and for whether the run is really Jev-only. Check which model each metric resolves to.
+- 100% pass/fail agreement is thinner than it looks. The flagged-contradiction pass rate (5/8) is consistent with a cutoff around 0.7 on the normalized score, need to check actual threshold. CONFLICT-2, -4 and -5 pass on DeepEval at 0.72, 0.73 and 0.74 versus 0.8 to 1.0 on legacy. A small shift would flip them.
+- The disagreements cluster in conflict_flagged cases. The three cases that differ by more than one rubric level are CONFLICT-3 (legacy 1/5, DeepEval 3/5) and CONFLICT-4 and -5 (legacy 5/5, DeepEval 3/5). Read those three answers and decide which harness is right. That tells whether DeepEval is stricter on answers that surface a conflict or legacy was lenient.
+- Don’t use contextual_recall as a gate yet. DeepEval’s recall is about 0.97 to 0.99 on every case, so it doesn’t discriminate, and 38.9% agreement suggests the two harnesses define the criterion differently. Check expected_output.
+- Confidence isn’t comparable (0.67 vs 0.27). 
+- Latency is about 6x (275 ms vs 1.65 s). That is probably sequential metric calls. Try run_async=True or concurrency settings and re-measure.
